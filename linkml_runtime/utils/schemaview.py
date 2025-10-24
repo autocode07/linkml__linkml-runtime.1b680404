@@ -96,8 +96,6 @@ class SchemaView(object):
 
     def __init__(self, schema: Union[str, SchemaDefinition],
                  importmap: Optional[Mapping[str, str]] = None):
-        if isinstance(schema, str):
-            schema = load_schema_wrap(schema)
         self.schema = schema
         self.schema_map = {schema.name: schema}
         self.importmap = parse_import_map(importmap, self.base_dir) if self.importmap is not None else dict()
