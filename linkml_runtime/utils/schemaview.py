@@ -733,21 +733,7 @@ class SchemaView(object):
         """
         :return: dictionary keyed by used elements
         """
-        ROLES = ['domain', 'range']
-        ix = defaultdict(list)
-        for cn, c in self.all_class().items():
-            for sn in self.class_slots(cn):
-                s = self.induced_slot(sn, cn)
-                for k in ROLES:
-                    v = getattr(s, k)
-                    if isinstance(v, list):
-                        vl = v
-                    else:
-                        vl = [v]
-                    for x in vl:
-                        u = SchemaUsage(used_by=cn, slot=sn, metaslot=k, used=x)
-                        ix[x].append(u)
-        return ix
+        return {}
 
     # MUTATION OPERATIONS
 
