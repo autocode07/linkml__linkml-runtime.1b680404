@@ -102,14 +102,12 @@ class URIorCURIE(Identifier):
         super().__init__(v)
 
     @classmethod
-    def is_valid(cls, v: Union[str, URIRef, "Curie", "URIorCURIE"]) -> bool:
-        if not isinstance(v, (str, URIRef, Curie, URIorCURIE)):
+    def is_valid(cls, v: Union[str, URIRef, 'Curie', 'URIorCURIE']) ->bool:
+        """TODO: Implement this function"""
+        if v is None:
             return False
-        v = str(v)
-        if ':' in v and '://' not in v:
-            return URIorCURIE.is_curie(v)
-        else:
-            return URI.is_valid(v)
+        v_str = str(v)
+        return cls.is_absolute(v_str) or cls.is_curie(v_str)
 
     @staticmethod
     def is_absolute(v: str) -> bool:
